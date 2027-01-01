@@ -76,11 +76,18 @@ svg text{fill:var(--ink);stroke:none}
 <label>測定値 B90<input id="z90" inputmode="text" value=""></label>
 <label>測定値 B180<input id="z180" inputmode="text" value=""></label>
 <label>測定値 B270<input id="z270" inputmode="text" value=""></label>
+<label>入力方法<select id="wmode"><option value="pcd">PCDから</option><option value="uv">U,Vを直接</option></select></label>
+<div id="pcdbox">
+<label>PCD<input id="wpcd" inputmode="text" value=""></label>
+<label>穴数<input id="wn" inputmode="text" value=""></label>
+<label>開始角度（右が0°）<input id="wst" inputmode="text" value="0"></label>
+<label>穴番号<input id="wh" inputmode="text" value="1"></label>
+</div>
 <label>基準点 U<input id="wu" inputmode="text" value="0"></label>
 <label>基準点 V<input id="wv" inputmode="text" value="0"></label>
 <label>原点番号<select id="wg"><option>G54</option><option>G55</option><option>G56</option><option>G57</option><option>G58</option><option>G59</option></select></label>
 <button class="go" id="g6">計算する</button><div id="r6"></div><button class="go" id="next">次の点（G番号を進める）</button>
 </section>
 </main>
-<script src="calc.js"></script><script src="tap.js"></script><script src="dentaku.js"></script><script src="genten.js"></script>
+<script src="calc.js"></script><script src="tap.js"></script><script src="dentaku.js"></script><script src="genten.js"></script><script src="pcdwork.js"></script>
 </body></html>
