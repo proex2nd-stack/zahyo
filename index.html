@@ -9,8 +9,9 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101719;--card:#1a2427;--ink:#e6eef0;--line:#3c4d53;--acc:#7cc3d6;--on:#0c1518}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:480px;margin:auto;padding:12px}
-nav{display:flex;gap:8px;margin-bottom:12px}
+nav{display:flex;gap:4px;margin-bottom:12px}
 button{font:inherit;padding:12px;border:1px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink);flex:1}
+nav button{padding:10px 0;font-size:14px}
 button.on,.go{background:var(--acc);color:var(--on)}.go{width:100%;margin-top:12px}
 label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
 select{font:inherit;width:60%;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
@@ -20,8 +21,11 @@ td,th{border:1px solid var(--line);padding:8px;text-align:right}
 svg{width:100%;max-height:300px;margin-top:12px;fill:none;stroke:var(--ink)}
 svg text{fill:var(--ink);stroke:none}
 .err{color:#d9534f;font-weight:bold}
+#exp,#ans{text-align:right;min-height:1.5em;overflow-wrap:anywhere}#ans{font-size:32px}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#keys button{padding:12px 0}
+#keys [data-k="="]{grid-column:span 5;background:var(--acc);color:var(--on)}
 </style></head><body><main>
-<nav><button id="t1" class="on">PCD穴</button><button id="t2">三角形</button><button id="t3">タップ</button></nav>
+<nav><button id="t1" class="on">PCD穴</button><button id="t2">三角形</button><button id="t3">タップ</button><button id="t4">電卓</button><button id="t5">旋回</button><button id="t6">ワーク</button></nav>
 <section id="p1">
 <label>PCD（直径）<input id="d" inputmode="decimal"></label>
 <label>穴数<input id="n" inputmode="numeric"></label>
@@ -49,6 +53,34 @@ svg text{fill:var(--ink);stroke:none}
 <div id="r3"></div>
 <p>下穴は切削タップ用の目安です（転造タップには使えません）。タップメーカーの推奨値があれば、そちらを優先してください。PT（Rc）はテーパリーマなしの値です。</p>
 </section>
+<section id="p4" hidden>
+<div id="exp"></div><div id="ans">0</div><div id="keys"></div>
+<p>角度は度（°）で計算します。</p>
+</section>
+<section id="p5" hidden>
+<label>機械<select id="gm"></select></label>
+<label>機械の値 X<input id="gmx" inputmode="text"></label>
+<label>機械の値 Z<input id="gmz" inputmode="text"></label>
+<label>基準原点 X<input id="gbx" inputmode="text" value="0"></label>
+<label>基準原点 Z<input id="gbz" inputmode="text" value="0"></label>
+<label>原点位置 I<input id="gi" inputmode="text" value="0"></label>
+<label>原点位置 J<input id="gj" inputmode="text" value="0"></label>
+<label>テーブル旋回角度 A<input id="ga" inputmode="text" value="0"></label>
+<button class="go" id="g5">原点を計算</button><div id="r5"></div>
+</section>
+<section id="p6" hidden>
+<label>機械<select id="wm"></select></label>
+<label>機械の値 X<input id="wmx" inputmode="text" value=""></label>
+<label>機械の値 Z<input id="wmz" inputmode="text" value=""></label>
+<label>測定値 B0<input id="z0" inputmode="text" value=""></label>
+<label>測定値 B90<input id="z90" inputmode="text" value=""></label>
+<label>測定値 B180<input id="z180" inputmode="text" value=""></label>
+<label>測定値 B270<input id="z270" inputmode="text" value=""></label>
+<label>基準点 U<input id="wu" inputmode="text" value="0"></label>
+<label>基準点 V<input id="wv" inputmode="text" value="0"></label>
+<label>原点番号<select id="wg"><option>G54</option><option>G55</option><option>G56</option><option>G57</option><option>G58</option><option>G59</option></select></label>
+<button class="go" id="g6">計算する</button><div id="r6"></div><button class="go" id="next">次の点（G番号を進める）</button>
+</section>
 </main>
-<script src="calc.js"></script><script src="tap.js"></script>
+<script src="calc.js"></script><script src="tap.js"></script><script src="dentaku.js"></script><script src="genten.js"></script>
 </body></html>
