@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>座標計算</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1d4e5f">
+<style>
+:root{color-scheme:light;--bg:#eef1f2;--card:#fff;--ink:#14252c;--line:#b8c4c9;--acc:#1d4e5f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101719;--card:#1a2427;--ink:#e6eef0;--line:#3c4d53;--acc:#7cc3d6;--on:#0c1518}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:auto;padding:12px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+button{font:inherit;padding:12px;border:1px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink);flex:1}
+button.on,.go{background:var(--acc);color:var(--on)}.go{width:100%;margin-top:12px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+select{font:inherit;width:60%;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+input{font:inherit;width:55%;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;text-align:right}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px;background:var(--card)}
+td,th{border:1px solid var(--line);padding:8px;text-align:right}
+svg{width:100%;max-height:300px;margin-top:12px;fill:none;stroke:var(--ink)}
+svg text{fill:var(--ink);stroke:none}
+.err{color:#d9534f;font-weight:bold}
+</style></head><body><main>
+<nav><button id="t1" class="on">PCD穴</button><button id="t2">三角形</button><button id="t3">タップ</button></nav>
+<section id="p1">
+<label>PCD（直径）<input id="d" inputmode="decimal"></label>
+<label>穴数<input id="n" inputmode="numeric"></label>
+<label>開始角度<input id="s" inputmode="text" value="0"></label>
+<label>中心X<input id="cx" inputmode="text" value="0"></label>
+<label>中心Y<input id="cy" inputmode="text" value="0"></label>
+<p>角度は右（+X）が0°、反時計回りがプラスです。</p>
+<button class="go" id="g1">座標を計算</button><div id="r1"></div>
+</section>
+<section id="p2" hidden>
+<p>分かる値を<b>3つ</b>入れてください（辺を1つ以上）。角Aは辺aの向かい側です。直角三角形は角Cに90を入れます。</p>
+<label>辺a<input id="a" inputmode="decimal"></label>
+<label>辺b<input id="b" inputmode="decimal"></label>
+<label>辺c<input id="c" inputmode="decimal"></label>
+<label>角A（度）<input id="A" inputmode="decimal"></label>
+<label>角B（度）<input id="B" inputmode="decimal"></label>
+<label>角C（度）<input id="C" inputmode="decimal"></label>
+<button class="go" id="g2">計算する</button><button class="go" id="clr">消去</button><div id="r2"></div>
+</section>
+<section id="p3" hidden>
+<label>種類<select id="tk"></select></label>
+<label>呼び<select id="tz"></select></label>
+<label>ピッチ<input id="tp" inputmode="decimal"></label>
+<label>回転数 S<input id="ts" inputmode="numeric"></label>
+<div id="r3"></div>
+<p>下穴は切削タップ用の目安です（転造タップには使えません）。タップメーカーの推奨値があれば、そちらを優先してください。PT（Rc）はテーパリーマなしの値です。</p>
+</section>
+</main>
+<script src="calc.js"></script><script src="tap.js"></script>
+</body></html>
