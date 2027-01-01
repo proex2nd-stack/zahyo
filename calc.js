@@ -37,7 +37,7 @@ const $=id=>document.getElementById(id);
 const f=v=>(Math.abs(v)<0.0005?0:v).toFixed(3);
 const num=id=>{const t=$(id).value.normalize("NFKC").trim();if(t==="")return null;const v=Number(t);if(!isFinite(v))throw "数字を確認してください。";return v};
 const run=(out,fn)=>{try{$(out).innerHTML=fn()}catch(e){$(out).innerHTML=`<p class="err">${e}</p>`}};
-for(const i of [1,2,3,4,5,6]) $("t"+i).onclick=()=>{for(const j of [1,2,3,4,5,6]){$("p"+j).hidden=i!==j;$("t"+j).className=i===j?"on":""}};
+for(const i of [1,2,3,4,5,6,7]) $("t"+i).onclick=()=>{for(const j of [1,2,3,4,5,6,7]){$("p"+j).hidden=i!==j;$("t"+j).className=i===j?"on":""}};
 $("g1").onclick=()=>run("r1",()=>{
   const [d,n,s,cx,cy]=["d","n","s","cx","cy"].map(num);
   if(!(d>0)||!Number.isInteger(n)||n<1||n>360||s===null) throw "PCD、穴数（1〜360の整数）、開始角度を入れてください。";

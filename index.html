@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans
 main{max-width:480px;margin:auto;padding:12px}
 nav{display:flex;gap:4px;margin-bottom:12px}
 button{font:inherit;padding:12px;border:1px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink);flex:1}
-nav button{padding:10px 0;font-size:14px}
+nav button{padding:10px 0;font-size:13px}
 button.on,.go{background:var(--acc);color:var(--on)}.go{width:100%;margin-top:12px}
 label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
 select{font:inherit;width:60%;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
@@ -25,7 +25,7 @@ svg text{fill:var(--ink);stroke:none}
 #keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#keys button{padding:12px 0}
 #keys [data-k="="]{grid-column:span 5;background:var(--acc);color:var(--on)}
 </style></head><body><main>
-<nav><button id="t1" class="on">PCD穴</button><button id="t2">三角形</button><button id="t3">タップ</button><button id="t4">電卓</button><button id="t5">旋回</button><button id="t6">ワーク</button></nav>
+<nav><button id="t1" class="on">PCD穴</button><button id="t2">三角形</button><button id="t3">タップ</button><button id="t4">電卓</button><button id="t5">旋回</button><button id="t6">ワーク</button><button id="t7">条件</button></nav>
 <section id="p1">
 <label>PCD（直径）<input id="d" inputmode="decimal"></label>
 <label>穴数<input id="n" inputmode="numeric"></label>
@@ -88,6 +88,13 @@ svg text{fill:var(--ink);stroke:none}
 <label>原点番号<select id="wg"><option>G54</option><option>G55</option><option>G56</option><option>G57</option><option>G58</option><option>G59</option></select></label>
 <button class="go" id="g6">計算する</button><div id="r6"></div><button class="go" id="next">次の点（G番号を進める）</button>
 </section>
+<section id="p7" hidden>
+<label>工具<select id="jk"><option value="drill">ドリル AD-4D</option><option value="V側面">GSXVL4-2.5D 側面</option><option value="V溝">GSXVL4-2.5D 溝</option><option value="側面">GSXVL-RE 側面</option><option value="溝">GSXVL-RE 溝</option></select></label>
+<label>材質<select id="jm"></select></label>
+<label>径<select id="jd"></select></label>
+<label>最高回転数<input id="jx" inputmode="numeric" placeholder="任意"></label>
+<div id="r7"></div><p id="jn"></p>
+</section>
 </main>
-<script src="calc.js"></script><script src="tap.js"></script><script src="dentaku.js"></script><script src="genten.js"></script><script src="pcdwork.js"></script>
+<script src="calc.js"></script><script src="tap.js"></script><script src="dentaku.js"></script><script src="genten.js"></script><script src="pcdwork.js"></script><script src="joken.js"></script>
 </body></html>
